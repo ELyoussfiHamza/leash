@@ -1,0 +1,139 @@
+{
+  "version": "2026-07",
+  "currency": "USD",
+  "unit": "per_million_tokens",
+  "models": {
+    "claude-opus-4-6": {
+      "provider": "anthropic",
+      "input": 15.00,
+      "output": 75.00,
+      "cache_read": 1.50
+    },
+    "claude-sonnet-4-6": {
+      "provider": "anthropic",
+      "input": 3.00,
+      "output": 15.00,
+      "cache_read": 0.30
+    },
+    "claude-sonnet-4-5": {
+      "provider": "anthropic",
+      "input": 3.00,
+      "output": 15.00,
+      "cache_read": 0.30
+    },
+    "claude-haiku-4-5": {
+      "provider": "anthropic",
+      "input": 0.80,
+      "output": 4.00,
+      "cache_read": 0.08
+    },
+    "claude-3-7-sonnet": {
+      "provider": "anthropic",
+      "input": 3.00,
+      "output": 15.00,
+      "cache_read": 0.30
+    },
+    "claude-3-5-sonnet": {
+      "provider": "anthropic",
+      "input": 3.00,
+      "output": 15.00,
+      "cache_read": 0.30
+    },
+    "claude-3-5-haiku": {
+      "provider": "anthropic",
+      "input": 0.80,
+      "output": 4.00,
+      "cache_read": 0.08
+    },
+    "claude-3-opus": {
+      "provider": "anthropic",
+      "input": 15.00,
+      "output": 75.00,
+      "cache_read": 1.50
+    },
+    "gpt-5": {
+      "provider": "openai",
+      "input": 5.00,
+      "output": 15.00,
+      "cache_read": 1.25
+    },
+    "gpt-4.1": {
+      "provider": "openai",
+      "input": 2.00,
+      "output": 8.00,
+      "cache_read": 0.50
+    },
+    "gpt-4.1-mini": {
+      "provider": "openai",
+      "input": 0.40,
+      "output": 1.60,
+      "cache_read": 0.10
+    },
+    "gpt-4o": {
+      "provider": "openai",
+      "input": 2.50,
+      "output": 10.00,
+      "cache_read": 1.25
+    },
+    "gpt-4o-mini": {
+      "provider": "openai",
+      "input": 0.15,
+      "output": 0.60,
+      "cache_read": 0.075
+    },
+    "o3": {
+      "provider": "openai",
+      "input": 10.00,
+      "output": 40.00,
+      "cache_read": 2.50
+    },
+    "o3-mini": {
+      "provider": "openai",
+      "input": 1.10,
+      "output": 4.40,
+      "cache_read": 0.55
+    },
+    "o1": {
+      "provider": "openai",
+      "input": 15.00,
+      "output": 60.00,
+      "cache_read": 7.50
+    },
+    "gemini-2.5-pro": {
+      "provider": "gemini",
+      "input": 1.25,
+      "output": 10.00,
+      "cache_read": 0.3125
+    },
+    "gemini-2.5-flash": {
+      "provider": "gemini",
+      "input": 0.15,
+      "output": 0.60,
+      "cache_read": 0.0375
+    },
+    "gemini-2.0-flash": {
+      "provider": "gemini",
+      "input": 0.10,
+      "output": 0.40,
+      "cache_read": 0.025
+    },
+    "gemini-1.5-pro": {
+      "provider": "gemini",
+      "input": 1.25,
+      "output": 5.00,
+      "cache_read": 0.3125
+    },
+    "gemini-1.5-flash": {
+      "provider": "gemini",
+      "input": 0.075,
+      "output": 0.30,
+      "cache_read": 0.01875
+    }
+  },
+  "fallback": {
+    "provider": "unknown",
+    "input": 3.00,
+    "output": 15.00,
+    "cache_read": 0.30
+  }
+}

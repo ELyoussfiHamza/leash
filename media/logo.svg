@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" rx="26" fill="#070B13"/>
+  <rect x="3" y="3" width="122" height="122" rx="23" stroke="#1E293B" stroke-width="2"/>
+  <!-- Outer geometric collar / clamp -->
+  <path d="M36 44C36 31.85 45.85 22 58 22H70C82.15 22 92 31.85 92 44V52" stroke="#22D3EE" stroke-width="10" stroke-linecap="round"/>
+  <path d="M92 84C92 96.15 82.15 106 70 106H58C45.85 106 36 96.15 36 84V76" stroke="#22D3EE" stroke-width="10" stroke-linecap="round"/>
+  <!-- Circuit breaker gate bar across center -->
+  <line x1="24" y1="64" x2="54" y2="64" stroke="#F43F5E" stroke-width="9" stroke-linecap="round"/>
+  <line x1="74" y1="64" x2="104" y2="64" stroke="#F43F5E" stroke-width="9" stroke-linecap="round"/>
+  <!-- Center intercept node -->
+  <circle cx="64" cy="64" r="10" fill="#070B13" stroke="#F43F5E" stroke-width="6"/>
+  <circle cx="64" cy="64" r="3" fill="#22D3EE"/>
+</svg>

@@ -1,0 +1,22 @@
+# Rust build artifacts
+/target
+**/*.rs.bk
+
+# SQLite flight recorder databases & WAL journals
+*.db
+*.db-shm
+*.db-wal
+
+# Node / UI dependencies (note: ui/dist IS tracked so `cargo build --release` works without Node.js)
+ui/node_modules/
+ui/.vite/
+ui/tsconfig.tsbuildinfo
+npm-debug.log*
+
+# Generated replays & local scratch files
+replay.html
+leash-replay-*.html
+*.log
+.DS_Store
+.env
+.env.*

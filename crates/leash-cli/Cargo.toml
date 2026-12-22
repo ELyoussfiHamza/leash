@@ -1,0 +1,27 @@
+[package]
+name = "leash-cli"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "leash"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+axum.workspace = true
+chrono.workspace = true
+clap.workspace = true
+dirs.workspace = true
+http.workspace = true
+leash-core = { path = "../leash-core" }
+leash-proxy = { path = "../leash-proxy" }
+mime_guess.workspace = true
+reqwest.workspace = true
+rust-embed.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true

@@ -1,0 +1,71 @@
+# LEASH Zero-Trust Agent Proxy Configuration
+# Local-first, fail-closed security defaults
+
+server:
+  bind_addr: "127.0.0.1:4242"
+  allowed_origins:
+    - "http://127.0.0.1:4242"
+    - "http://localhost:4242"
+    - "http://127.0.0.1:5173"
+    - "http://localhost:5173"
+  hitl_timeout_secs: 120
+
+budget:
+  max_cost_per_run: 5.00
+  warn_threshold_pct: 80.0
+
+upstreams:
+  anthropic: "https://api.anthropic.com"
+  openai: "https://api.openai.com"
+  gemini: "https://generativelanguage.googleapis.com"
+  mcp: "http://127.0.0.1:3001/mcp"
+
+loop_detector:
+  enabled: true
+  window_size: 10
+  max_repeats: 3
+  window_secs: 60
+  action: "block" # "block" | "require_approval"
+
+firewall:
+  redact_outbound_secrets: true
+  entropy_threshold: 4.3
+  block_prompt_injections: true
+
+policy:
+  default_action: "allow"
+  rules:
+    - name: "gate-rm-rf"
+      description: "Require human approval for recursive forced deletion"
+      args_regex: '(?i)\brm\s+(-[a-zA-Z]*r[a-zA-Z]*f|-[a-zA-Z]*f[a-zA-Z]*r|--recursive\s+--force|-rf|-fr)\b'
+      action: "require_approval"
+
+    - name: "gate-git-force-push"
+      description: "Require human approval for destructive git force pushes"
+      args_regex: '(?i)\bgit\s+push\b[^\n]*(--force\b|--force-with-lease\b|\s-f\b)'
+      action: "require_approval"
+
+    - name: "gate-drop-table"
+      description: "Require human approval for SQL DROP TABLE/DATABASE statements"
+      args_regex: '(?i)\bDROP\s+(TABLE|DATABASE|SCHEMA)\b'
+      action: "require_approval"
+
+    - name: "block-curl-pipe-sh"
+      description: "Block remote code execution via piped shell scripts"
+      args_regex: '(?i)(curl|wget)\s+[^\n|]*\|\s*(ba|z|da)?sh\b'
+      action: "deny"
+
+    - name: "block-ssh-keys"
+      description: "Block access to SSH private key directory"
+      args_regex: '(~|/home/[^/\s]+|/root)?/\.ssh(/|$|\b)'
+      action: "deny"
+
+    - name: "gate-dotenv-access"
+      description: "Require human approval for reading or modifying .env secret files"
+      args_regex: '(?i)(^|[\s/"''`])\.env(\.[a-zA-Z0-9_-]+)?($|[\s/"''`,}])'
+      action: "require_approval"
+
+    - name: "block-metadata-ssrf"
+      description: "Block cloud instance metadata SSRF domains"
+      domain: "169.254.169.254"
+      action: "deny"

@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    background-color: #05070c;
+    background-image:
+      radial-gradient(circle at 18% 0%, rgba(34, 211, 238, 0.08), transparent 40%),
+      radial-gradient(circle at 82% 0%, rgba(244, 63, 94, 0.06), transparent 38%),
+      linear-gradient(rgba(30, 41, 59, 0.14) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30, 41, 59, 0.14) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #080c14;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
